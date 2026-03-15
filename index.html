@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using jQuery Selectors and Events</title>
+
+    <script> src="https://code.jquery.com/jquery-3.7.1.min.js"</script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+
+        button, input {
+            margin: 10px 0;
+            padding: 8px;
+        }
+
+        #messageBox {
+            padding: 10px;
+            border: 1px solid #ccc;
+            width: fit-content;
+            margin-top: 10px;
+        }
+
+        .highlight {
+            background-color: yellow;
+            color: darkblue;
+            font-weight: bold;
+        }
+
+        .hiddenImage {
+            display: none;
+        }
+
+        img {
+            margin-top: 10px;
+            width: 200px;
+            border: 2px solid #444;
+        }
+
+        dt {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1>Using jQuery Selectors and Events</h1>
+
+    <p id="messageBox">Click the button to change this text.</p>
+    <button id="changeTextBtn">Click Me</button>
+
+    <p class="hoverText">Hover over this paragraph to highlight it.</p>
+
+    <img id="sampleImage" src="https://via.placeholder.com/200" alt="Sample image">
+    <br>
+    <button id="hideImageBtn">Double-Click to Hide Image</button>
+
+    <br><br>
+    <label for="nameInput">Type in this box:</label><br>
+    <input type="text" id="nameInput" placeholder="Start typing...">
+    <p id="typingMessage">Nothing typed yet.</p>
+
+    <h2>jQuery Selectors Used</h2>
+    <dl>
+        <dt>#messageBox</dt>
+        <dd>This ID selector targets the paragraph with the id "messageBox" so its text can be changed when the button is clicked.</dd>
+
+        <dt>#changeTextBtn</dt>
+        <dd>This ID selector targets the paragraph with the click event handler.</dd>
+
+        <dt>.hoverText</dt>
+        <dd>This class selector targets the paragraph with the class "hoverText" and applies a hover effect that changes its style.</dd>
+
+        <dt>#sampleImage</dt>
+        <dd>This ID selector targets the image so it can be hidden when the image button is double-click.</dd>
+
+        <dt>#hideImageBtn</dt>
+        <dd>This ID selector targets the second button and applies the double-click event handler.</dd>
+
+        <dt>#nameInput</dt>
+        <dd>This ID selector targets the input field and uses the keyup event to detect typing.</dd>
+
+        <dt>#typingMessage</dt>
+        <dd>This ID selector targets the paragraph where the typing results is dislayed.</dd>
+    </dl>
+
+    <script>
+        $(document).ready(function(){
+            $("messageBox").text("The text has been changed with a click event");
+        });
+
+        $(".hoverText").hover(
+            function() {
+                $(this).addClass("highlight");
+            },
+            function(){
+                $(this).removeClass("highlight");
+            }
+        );
+
+        $("#hideImageBtn").dblclick(function() {
+            $("#sampleImage").hide();
+        });
+
+        $("#nameInput").keyup(function() {
+            let userText = $(this).val();
+            $("#typingMessage").text("You typed: " + userText);
+        });
+    </script>
+    
+</body>
+</html>
